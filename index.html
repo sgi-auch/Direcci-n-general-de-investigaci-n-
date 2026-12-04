@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Posgrado en Ciencia y Tecnología Agroalimentaria</title>
+<meta name="description" content="Sitio del Posgrado en Ciencia y Tecnología Agroalimentaria: convocatorias, líneas de investigación, plan de estudios, infraestructura y contacto." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sidebar:#e9edf2;
+    --sidebar-line:#cdd6df;
+    --ink:#1f1f1f;
+    --muted:#5f6670;
+    --hero-top:#2b87da;
+    --hero-bottom:#092e4c;
+    --blue:#0c71c3;
+    --blue-dark:#00457a;
+    --navy:#003663;
+    --orange:#ff7023;
+    --green:#7cda24;
+    --green-pill:#6dc922;
+    --amber:#e09900;
+    --purple:#2d1bb5;
+    --link-blue:#3971ea;
+    --card-blue:#1f6fa5;
+    --card-green:#0a7a2f;
+    --card-amber:#e09900;
+    --footer:#3f3f3f;
+    --lavender:#eaefff;
+    --sidebar-w:254px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Open Sans",system-ui,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  h1,h2,h3,h4{font-family:"Montserrat",system-ui,Arial,sans-serif}
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+  img,svg{display:block}
+
+  /* ============ Barra lateral fija ============ */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--sidebar);border-right:1px solid var(--sidebar-line);
+    z-index:40;overflow-y:auto;display:flex;flex-direction:column;
+  }
+  .brand{padding:22px 20px 16px;border-bottom:1px solid var(--sidebar-line)}
+  .brand-top{display:flex;align-items:center;gap:10px}
+  .brand-crest{width:52px;height:52px;flex-shrink:0}
+  .brand-univ{font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#33475b;line-height:1.3}
+  .brand-name{font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1d3f63;letter-spacing:.02em;line-height:1.1;margin-top:2px}
+  .brand-program{margin-top:12px;font-family:"Montserrat",sans-serif;font-size:12.5px;font-weight:700;color:var(--blue);line-height:1.45}
+  .menu{padding:18px 0 30px;flex:1}
+  .menu li a{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:10px 22px;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;color:#4a5560;transition:all .18s;
+  }
+  .menu li a .chev{font-size:11px;color:#8a97a5}
+  .menu li a:hover{color:var(--blue);background:rgba(12,113,195,.06)}
+  .menu li a.active{color:var(--blue)}
+  .menu li a.active::before{content:"";width:14px;height:2px;background:var(--blue);display:inline-block;margin-right:0;position:absolute;left:8px}
+  .menu li a.active{position:relative;padding-left:22px}
+  .watermark{position:absolute;right:-30px;bottom:10px;width:230px;opacity:.18;pointer-events:none}
+  .menu-toggle{display:none}
+
+  /* ============ Barra social flotante ============ */
+  .social-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:10px}
+  .social-rail a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+  .social-rail svg{width:18px;height:18px;fill:#fff}
+  .soc-fb{background:#3b5998}.soc-ig{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888)}
+  .soc-yt{background:#e62117}.soc-wa{background:#25d366}
+
+  /* ============ Área principal ============ */
+  .main{margin-left:var(--sidebar-w)}
+  section{scroll-margin-top:20px}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+
+  /* ============ Hero ============ */
+  .hero{
+    background:linear-gradient(180deg,var(--hero-top) 0%,var(--hero-bottom) 100%);
+    color:#fff;text-align:center;padding:78px 6% 70px;
+  }
+  .hero h1{font-size:clamp(26px,3.4vw,40px);font-weight:800;text-transform:uppercase;letter-spacing:.02em;max-width:900px;margin:0 auto 16px}
+  .hero .sub{font-family:"Montserrat",sans-serif;font-size:clamp(13px,1.6vw,17px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.95;margin-bottom:38px}
+  .hero-actions{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:12px 26px;border-radius:55px;font-family:"Montserrat",sans-serif;
+    font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    color:#fff;border:3px solid transparent;transition:transform .18s,box-shadow .18s;cursor:pointer;
+  }
+  .pill:hover{transform:translateY(-2px)}
+  .pill-orange{background:var(--orange);border-color:#fff}
+  .pill-blue{background:var(--blue)}
+  .pill-green{background:var(--green)}
+
+  /* ============ Sección El Posgrado ============ */
+  .about{padding:60px 6% 64px;background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+  .program-logos{display:flex;flex-direction:column;gap:40px;align-items:center}
+  .prog-logo{text-align:center}
+  .prog-logo svg{width:230px;height:auto;margin:0 auto 10px}
+  .prog-logo .label{font-family:"Montserrat",sans-serif;font-weight:700;color:var(--blue);font-size:16px;line-height:1.4}
+  .about-text h2{font-size:34px;font-weight:500;color:var(--ink);margin-bottom:18px}
+  .about-text p{color:var(--muted);font-size:15.5px}
+
+  /* ============ Banda convocatoria ============ */
+  .conv-band{background:var(--lavender);padding:56px 6%}
+  .conv-card{
+    max-width:820px;margin:0 auto;border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,#1a6fae 0%,#0b4f85 60%,#0a4272 100%);color:#fff;
+    box-shadow:0 18px 44px rgba(0,54,99,.28);
+  }
+  .conv-top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid rgba(255,255,255,.25)}
+  .conv-top .mini{display:flex;align-items:center;gap:8px;font-family:"Montserrat",sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em}
+  .conv-top .mini svg{width:34px;height:34px}
+  .conv-body{padding:26px 30px 30px;text-align:center}
+  .conv-body h3{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.2;margin-bottom:20px}
+  .conv-tags{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .conv-tags span{padding:8px 16px;border-radius:8px;font-family:"Montserrat",sans-serif;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .tag-purple{background:var(--purple)}.tag-green{background:var(--green-pill)}.tag-orange{background:var(--orange)}
+  .conv-linkbar{background:rgba(9,46,76,.85);border-radius:8px;padding:11px 16px;font-size:13.5px;margin-bottom:22px}
+  .conv-linkbar b{color:#ffd23f}
+  .conv-date-row{display:flex;align-items:center;gap:22px;text-align:left;margin-bottom:22px;flex-wrap:wrap}
+  .conv-date-row .date-text{flex:1;min-width:240px;border-left:4px solid var(--green);padding-left:16px}
+  .conv-date-row .date-text .lbl{font-size:14px;font-weight:600}
+  .conv-date-row .date-text .val{font-family:"Montserrat",sans-serif;color:#ffd23f;font-weight:700;font-size:16px}
+  .conv-seal{width:74px;height:74px;flex-shrink:0}
+  .conv-body h4{font-size:clamp(22px,2.8vw,32px);font-weight:800;text-transform:uppercase;line-height:1.25;margin:14px 0 8px}
+  .conv-cta-label{font-size:14px;font-weight:600;margin-top:20px;text-transform:uppercase;letter-spacing:.04em}
+  .conv-url{font-family:"Montserrat",sans-serif;font-size:clamp(20px,2.6vw,30px);font-weight:800;color:#ffd23f}
+
+  /* ============ Líneas de investigación ============ */
+  .lineas{padding:64px 6% 70px;background:#fff;text-align:center}
+  .sec-head{max-width:640px;margin:0 auto 44px}
+  .sec-head .bar{width:70px;height:3px;background:var(--blue);margin:0 auto 20px;border-radius:2px}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:500;color:var(--ink);margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:15px}
+  .lineas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:980px;margin:0 auto 36px}
+  .linea svg{width:120px;height:120px;margin:0 auto 18px}
+  .linea h3{font-size:17px;font-weight:500;color:var(--ink);line-height:1.45}
+  .pill-green-solid{background:var(--green-pill)}
+
+  /* ============ Banda SECIHTI ============ */
+  .secihti{background:var(--blue-dark);color:#fff;padding:56px 6%}
+  .secihti-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
+  .secihti-left{display:flex;align-items:center;gap:20px}
+  .secihti-seal{width:86px;height:86px;flex-shrink:0}
+  .secihti-left h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.2vw,38px);font-weight:700;line-height:1.15}
+  .secihti-left .sub{font-family:"Montserrat",sans-serif;font-size:12px;opacity:.85;margin-top:8px}
+  .secihti-right p{font-size:15px;line-height:1.7}
+  .secihti-right b{color:#ffd23f}
+  .secihti-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;justify-content:flex-end}
+  .pill-amber{background:var(--amber)}
+  .pill-linkblue{background:var(--link-blue)}
+
+  /* ============ Plan de estudios ============ */
+  .plan{display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+  .plan-visual{background:linear-gradient(135deg,#1f83c9,#0b4f85);position:relative;overflow:hidden;min-height:300px}
+  .plan-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .plan-text{background:#f3f5f8;padding:56px 8%}
+  .plan-text .bar{width:70px;height:3px;background:var(--blue);margin-bottom:18px;border-radius:2px}
+  .plan-text h2{font-size:clamp(24px,2.8vw,32px);font-weight:500;margin-bottom:12px}
+  .plan-text p{color:var(--muted);font-size:15px;margin-bottom:26px}
+  .plan-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .pill-purple{background:var(--purple)}
+
+  /* ============ Repositorio ============ */
+  .repo{background:var(--navy);color:#fff;padding:60px 6%}
+  .repo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .repo h2{font-size:clamp(26px,3.2vw,36px);font-weight:400;margin-bottom:18px;line-height:1.25}
+  .repo p{font-size:15px;opacity:.92;margin-bottom:14px}
+  .repo ul{margin:12px 0 24px 4px}
+  .repo li{font-size:14.5px;margin-bottom:8px;padding-left:18px;position:relative}
+  .repo li::before{content:"•";position:absolute;left:0;color:#7cc4f0}
+  .pill-white{background:#fff;color:var(--blue);text-transform:none;letter-spacing:.06em;font-size:12.5px}
+  .repo-visual svg{width:100%;max-width:420px;margin:0 auto}
+
+  /* ============ Infraestructura ============ */
+  .infra{padding:64px 6% 70px;background:#fff}
+  .infra-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-bottom:44px}
+  .infra-statement{font-family:"Montserrat",sans-serif;font-weight:700;color:var(--card-blue);font-size:18px;text-align:center;line-height:1.6;padding-top:8px}
+  .infra-list{border-left:3px solid var(--blue);padding-left:26px}
+  .infra-list .lead{font-weight:600;color:var(--ink);margin-bottom:12px}
+  .infra-list li{position:relative;padding-left:18px;margin-bottom:9px;color:var(--muted);font-size:15px}
+  .infra-list li::before{content:"•";position:absolute;left:0;color:var(--blue);font-weight:700}
+  .infra-list b{color:var(--ink)}
+  .infra-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .lab-card{border-radius:12px;overflow:hidden;background:#eef3f8;box-shadow:0 8px 20px rgba(0,54,99,.12)}
+  .lab-card .pic{height:190px;display:grid;place-items:center}
+  .lab-card .pic svg{width:88px;height:88px;opacity:.9}
+  .lab-card .cap{padding:14px 16px;font-size:13px;font-weight:600;color:#33475b;text-align:center}
+  .pic-1{background:linear-gradient(135deg,#9fb6c9,#5d7f99)}
+  .pic-2{background:linear-gradient(135deg,#c9b7a4,#8a6f58)}
+  .pic-3{background:linear-gradient(135deg,#a9c7b8,#5f8a74)}
+
+  /* ============ Contacto ============ */
+  .contacto{padding:20px 6% 60px;background:#fff}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1000px;margin:0 auto 34px}
+  .c-card{border-radius:12px;color:#fff;padding:34px 28px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .c-card svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .c-card .c-title{font-family:"Montserrat",sans-serif;font-weight:700;font-size:15px}
+  .c-card p{font-size:14.5px;line-height:1.65;opacity:.96}
+  .c-blue{background:var(--card-blue)}
+  .c-green{background:var(--card-green)}
+  .c-amber{background:var(--card-amber)}
+  .coordinator{max-width:1000px;margin:0 auto;background:#ececec;border-radius:8px;text-align:center;padding:26px 24px;color:var(--ink)}
+  .coordinator .t1{font-weight:700;font-size:15px}
+  .coordinator .t2{font-weight:700;font-size:17px;margin-top:8px}
+
+  /* ============ Footer ============ */
+  footer{background:var(--footer);color:#cfd3d8;padding:44px 6% 26px}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;align-items:center;max-width:1000px;margin:0 auto 26px}
+  .foot-crests{display:flex;gap:30px}
+  .foot-crests svg{width:74px;height:74px}
+  .foot-links a{display:block;font-size:13.5px;color:#cfd3d8;text-decoration:underline;margin-bottom:12px}
+  .foot-links a:hover{color:#fff}
+  .foot-copy{border-top:1px solid #5a5a5a;padding-top:18px;font-size:12.5px;color:#9aa0a6;text-align:center}
+
+  /* ============ Responsive ============ */
+  @media (max-width:960px){
+    .about-grid,.secihti-grid,.repo-grid,.infra-grid{grid-template-columns:1fr}
+    .plan{grid-template-columns:1fr}
+    .plan-visual{min-height:220px}
+    .lineas-grid{grid-template-columns:1fr;max-width:420px}
+    .infra-photos{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr;max-width:520px}
+    .foot-grid{grid-template-columns:1fr;text-align:center}
+    .foot-crests{justify-content:center}
+  }
+  @media (max-width:820px){
+    .sidebar{width:100%;position:relative;border-right:none;border-bottom:1px solid var(--sidebar-line)}
+    .main{margin-left:0}
+    .brand{display:flex;align-items:center;gap:12px;padding:14px 18px}
+    .brand-program{margin-top:0}
+    .menu{display:none;padding:0 0 14px}
+    .menu.open{display:block}
+    .menu li a{padding:11px 22px}
+    .menu-toggle{
+      display:inline-flex;margin-left:auto;background:#fff;border:1px solid var(--sidebar-line);
+      border-radius:8px;padding:8px 10px;cursor:pointer;
+    }
+    .menu-toggle svg{width:20px;height:20px;stroke:#33475b}
+    .watermark{display:none}
+    .social-rail{right:8px;gap:8px}
+    .social-rail a{width:32px;height:32px}
+    .hero{padding:54px 6% 48px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Barra lateral ===== -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-top">
+      <svg class="brand-crest" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1d3f63"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#d9a93c" stroke-width="2"/>
+        <path d="M32 14 L37 26 L50 27 L40 36 L43 49 L32 42 L21 49 L24 36 L14 27 L27 26 Z" fill="#d9a93c"/>
+        <path d="M22 46 C26 42 38 42 42 46 L40 52 L24 52 Z" fill="#fff" opacity=".9"/>
+      </svg>
+      <div>
+        <div class="brand-univ">Universidad Autónoma<br />Chapingo</div>
+        <div class="brand-name">CHAPINGO</div>
+      </div>
+    </div>
+    <div class="brand-program">Posgrado en Ciencia y Tecnología Agroalimentaria</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <ul class="menu" id="menu">
+    <li><a href="#inicio" class="active">Inicio</a></li>
+    <li><a href="#maestria">Maestría <span class="chev">›</span></a></li>
+    <li><a href="#doctorado">Doctorado <span class="chev">›</span></a></li>
+    <li><a href="#lineas">Líneas de Investigación e Incidencia</a></li>
+    <li><a href="#infra">Núcleo Académico <span class="chev">›</span></a></li>
+    <li><a href="#plan">Procesos Administrativos <span class="chev">›</span></a></li>
+    <li><a href="#contacto">Estudiantes <span class="chev">›</span></a></li>
+    <li><a href="#repo">Seguimiento a Egresados</a></li>
+    <li><a href="#repo">Repositorio Institucional (Tesis)</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <svg class="watermark" viewBox="0 0 200 260" aria-hidden="true">
+    <g fill="none" stroke="#5a7186" stroke-width="2">
+      <path d="M100 250 V70 M100 110 q-22 -18 0 -44 q22 26 0 44Z M100 150 q-26 -20 0 -52 q26 32 0 52Z M100 190 q-26 -20 0 -52 q26 32 0 52Z"/>
+      <path d="M40 250 L62 60 M62 90 q-24 -14 -18 -44 q26 16 18 44Z"/>
+      <path d="M150 250 L132 80 M132 110 q-22 -16 -14 -46 q26 18 14 46Z"/>
+    </g>
+  </svg>
+</aside>
+
+<!-- ===== Redes sociales flotantes ===== -->
+<div class="social-rail">
+  <a href="#" class="soc-fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.55 1.58-1.55h1.68V3.5c-.3-.04-1.3-.13-2.47-.13-2.45 0-4.13 1.5-4.13 4.25v2.28H7.5V13h2.66v8h3.34z"/></svg></a>
+  <a href="#" class="soc-ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.37 1.06.42 2.23.06 1.26.07 1.64.07 4.85s0 3.6-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.17-1.06.37-2.23.42-1.26.06-1.64.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.37-1.06-.42-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.06-.37 2.23-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.5 0-4.73.07-.9.04-1.38.19-1.7.31-.43.17-.73.37-1.05.69-.32.32-.52.62-.69 1.05-.12.32-.27.8-.31 1.7C3.2 8.5 3.2 8.86 3.2 12s0 3.5.07 4.73c.04.9.19 1.38.31 1.7.17.43.37.73.69 1.05.32.32.62.52 1.05.69.32.12.8.27 1.7.31 1.23.06 1.6.07 4.73.07s3.5 0 4.73-.07c.9-.04 1.38-.19 1.7-.31.43-.17.73-.37 1.05-.69.32-.32.52-.62.69-1.05.12-.32.27-.8.31-1.7.06-1.23.07-1.6.07-4.73s0-3.5-.07-4.73c-.04-.9-.19-1.38-.31-1.7a2.84 2.84 0 0 0-.69-1.05 2.84 2.84 0 0 0-1.05-.69c-.32-.12-.8-.27-1.7-.31C15.5 4 15.14 4 12 4zm0 3.07a4.93 4.93 0 1 1 0 9.86 4.93 4.93 0 0 1 0-9.86zm0 8.13a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.3-8.33a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
+  <a href="#" class="soc-yt" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+  <a href="#" class="soc-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.32A10 10 0 1 0 12 2zm5.5 14.13c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.22-3.8-.8-3.2-1.26-5.23-4.55-5.38-4.76-.15-.2-1.28-1.7-1.28-3.24s.81-2.3.92-2.61c.12-.3.5-.46.68-.46h.49c.16 0 .37-.06.58.45.22.53.75 1.84.81 1.97.05.13.09.29.02.46-.08.17-.12.27-.24.42-.12.15-.25.34-.36.46-.12.12-.24.25-.1.49.14.24.62 1.03 1.32 1.67.9.81 1.65 1.06 1.88 1.18.23.12.37.1.5-.06.14-.17.6-.7.85-1 .26-.27.52-.22.87-.13.36.09 2.27 1.07 2.66 1.26.4.2.66.29.76.46.1.17.1.97-.14 1.65z"/></svg></a>
+</div>
+
+<main class="main">
+
+  <!-- ===== Hero / Convocatoria principal ===== -->
+  <section class="hero" id="inicio">
+    <h1>Convocatoria de ingreso a posgrado / Primavera 2027</h1>
+    <p class="sub">Doctorado en Ciencias Agroalimentarias</p>
+    <div class="hero-actions">
+      <a class="pill pill-orange" href="#doctorado">Convocatoria Doctorado</a>
+      <a class="pill pill-blue" href="#secihti">Info Becas Nacionales</a>
+      <a class="pill pill-green" href="#plan">Temario de Examen - DCA</a>
+    </div>
+  </section>
+
+  <!-- ===== El Posgrado ===== -->
+  <section class="about" id="maestria">
+    <div class="about-grid">
+      <div class="program-logos">
+        <div class="prog-logo">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <circle cx="88" cy="50" r="30" fill="none" stroke="#2b87da" stroke-width="13"/>
+            <circle cx="112" cy="50" r="30" fill="none" stroke="#f5c518" stroke-width="13"/>
+            <circle cx="100" cy="66" r="30" fill="none" stroke="#ff7023" stroke-width="13"/>
+          </svg>
+          <div class="label">Maestría en Ciencia y Tecnología<br />Agroalimentaria</div>
+        </div>
+        <div class="prog-logo">
+          <svg viewBox="0 0 240 110" aria-hidden="true">
+            <path d="M40 78 C30 56 44 34 70 30 C66 54 56 72 40 78Z" fill="#3fa34d"/>
+            <path d="M62 82 C60 56 82 36 110 34 C104 62 88 80 62 82Z" fill="#ff7023"/>
+            <text x="108" y="72" font-family="Montserrat, sans-serif" font-weight="800" font-size="48" fill="#1d4e89">DCA</text>
+            <path d="M110 84 q40 12 92 0" stroke="#3fa34d" stroke-width="4" fill="none"/>
+          </svg>
+          <div class="label">Doctorado en Ciencias Agroalimentarias</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>El Posgrado</h2>
+        <p>En el Departamento de Ingeniería Agroindustrial se estableció el Posgrado en Ciencia y Tecnología Agroalimentaria, que sigue un modelo vinculado con su entorno en concordancia con la demanda real y potencial de distintos agentes sociales beneficiarios de los resultados de su actividad académica y que contribuye a resolver problemas prioritarios del sector agropecuario.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Tarjeta de convocatoria ===== -->
+  <section class="conv-band" id="doctorado">
+    <div class="conv-card">
+      <div class="conv-top">
+        <span class="mini">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1d3f63"/><path d="M20 8 L23 16 L32 17 L25 23 L27 32 L20 27 L13 32 L15 23 L8 17 L17 16 Z" fill="#d9a93c"/></svg>
+          Universidad Autónoma Chapingo
+        </span>
+        <span class="mini">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0b4f85"/><text x="20" y="26" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">DCA</text></svg>
+          Doctorado en Ciencias Agroalimentarias
+        </span>
+      </div>
+      <div class="conv-body">
+        <h3>Doctorado en Ciencias Agroalimentarias</h3>
+        <div class="conv-tags">
+          <span class="tag-purple">Bioprocesos Agroalimentarios</span>
+          <span class="tag-green">Alimentos Frescos y Procesados</span>
+          <span class="tag-orange">Alimentos Funcionales e Innovadores</span>
+        </div>
+        <div class="conv-linkbar">Consulta nuestras líneas de investigación: <b>https://tu-institucion.mx/lineas</b></div>
+        <div class="conv-date-row">
+          <div class="date-text">
+            <div class="lbl">Fecha de apertura de registro:</div>
+            <div class="val">14 de septiembre de 2026.</div>
+          </div>
+          <svg class="conv-seal" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="#5a1030"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#d9a93c" stroke-width="2"/>
+            <text x="40" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#d9a93c">Ciencia y</text>
+            <text x="40" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#d9a93c">Tecnología</text>
+          </svg>
+        </div>
+        <h4>Cierre de convocatoria<br />23 de octubre de 2026</h4>
+        <div class="conv-cta-label">Revisa los detalles de la convocatoria en:</div>
+        <div class="conv-url">posgrado.tu-institucion.mx</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Líneas de investigación ===== -->
+  <section class="lineas" id="lineas">
+    <div class="sec-head">
+      <div class="bar"></div>
+      <h2>Líneas de investigación e Incidencia</h2>
+      <p>Nuestros dos programas se encuentran vinculados y comparten tres líneas de investigación.</p>
+    </div>
+    <div class="lineas-grid">
+      <div class="linea">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="34" fill="none" stroke="#3fa34d" stroke-width="8"/>
+          <path d="M60 26 a34 34 0 0 1 30 18" fill="none" stroke="#5b4bb7" stroke-width="8"/>
+          <circle cx="60" cy="60" r="12" fill="#e8eef7" stroke="#5b4bb7" stroke-width="4"/>
+          <circle cx="92" cy="84" r="7" fill="#3fa34d"/>
+          <circle cx="28" cy="84" r="7" fill="#9aa7b5"/>
+          <circle cx="92" cy="36" r="6" fill="#5b4bb7"/>
+        </svg>
+        <h3>Bioprocesos<br />Agroalimentarios</h3>
+      </div>
+      <div class="linea">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M52 22 h16 v30 l22 44 a8 8 0 0 1 -7 12 H37 a8 8 0 0 1 -7 -12 l22 -44 Z" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M48 78 q12 8 24 0" stroke="#e05a2a" stroke-width="6" fill="none"/>
+          <circle cx="88" cy="34" r="10" fill="none" stroke="#3971ea" stroke-width="6"/>
+          <path d="M88 28 v12 M82 34 h12" stroke="#3971ea" stroke-width="5"/>
+        </svg>
+        <h3>Alimentos Funcionales e<br />Innovadores</h3>
+      </div>
+      <div class="linea">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 34 C40 18 18 34 24 62 C30 90 48 102 60 100 C72 102 90 90 96 62 C102 34 80 18 60 34Z" fill="#7cc46a"/>
+          <path d="M60 34 C60 22 68 14 80 12 C78 24 70 32 60 34Z" fill="#3fa34d"/>
+          <path d="M60 40 L60 96 M60 56 L44 48 M60 66 L76 56" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M96 62 a14 14 0 0 1 -14 14" fill="none" stroke="#e05a2a" stroke-width="7"/>
+        </svg>
+        <h3>Alimentos Frescos y<br />Procesados</h3>
+      </div>
+    </div>
+    <a class="pill pill-green-solid" href="#repo">Más información</a>
+  </section>
+
+  <!-- ===== Banda SECIHTI / Becas ===== -->
+  <section class="secihti" id="secihti">
+    <div class="secihti-grid">
+      <div class="secihti-left">
+        <svg class="secihti-seal" viewBox="0 0 86 86" aria-hidden="true">
+          <circle cx="43" cy="43" r="39" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="43" cy="43" r="31" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>
+          <text x="43" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#fff">Ciencia y</text>
+          <text x="43" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#fff">Tecnología</text>
+        </svg>
+        <div>
+          <h3>Ciencia y Tecnología</h3>
+          <div class="sub">Secretaría de Ciencia, Humanidades, Tecnología e Innovación</div>
+        </div>
+      </div>
+      <div class="secihti-right">
+        <p>Ambos programas de estudios de posgrado están dentro del <b>Sistema Nacional de Posgrados (SNP)</b> de la Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI), por lo que nuestros estudiantes pueden postular a una beca.</p>
+        <div class="secihti-actions">
+          <a class="pill pill-amber" href="#">Formatos de Retribución Social</a>
+          <a class="pill pill-linkblue" href="#">Información sobre Becas Nacionales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Plan de estudios ===== -->
+  <section class="plan" id="plan">
+    <div class="plan-visual">
+      <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#bfe2f7" stroke-width="1.4" opacity=".55">
+          <path d="M60 260 L160 200 L260 250 L360 180 L470 230 L540 170"/>
+          <path d="M160 200 L180 110 L300 150 L360 180"/>
+          <path d="M300 150 L420 90 L470 230"/>
+        </g>
+        <g fill="#bfe2f7" opacity=".8">
+          <circle cx="60" cy="260" r="6"/><circle cx="160" cy="200" r="6"/><circle cx="260" cy="250" r="6"/>
+          <circle cx="360" cy="180" r="6"/><circle cx="470" cy="230" r="6"/><circle cx="540" cy="170" r="6"/>
+          <circle cx="180" cy="110" r="6"/><circle cx="300" cy="150" r="6"/><circle cx="420" cy="90" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="plan-text">
+      <div class="bar"></div>
+      <h2>Síntesis del Plan de Estudios</h2>
+      <p>Créditos de cursos obligatorios y electivos.</p>
+      <div class="plan-actions">
+        <a class="pill pill-amber" href="#">Programa de Maestría</a>
+        <a class="pill pill-purple" href="#">Programa de Doctorado</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Repositorio ===== -->
+  <section class="repo" id="repo">
+    <div class="repo-grid">
+      <div>
+        <h2>Repositorio institucional<br />(Tesis)</h2>
+        <p>La universidad plantea, dentro de sus objetivos: desarrollar investigación científica, básica y tecnológica ligada a la docencia, para obtener el mejor aprovechamiento económico y social de los recursos agropecuarios, forestales y naturales del país.</p>
+        <ul>
+          <li>Consulta de publicaciones de nuestro Núcleo Académico Básico.</li>
+          <li>Consulta de tesis de nuestros egresados de ambos programas.</li>
+        </ul>
+        <a class="pill pill-white" href="#">Acceso al repositorio</a>
+      </div>
+      <div class="repo-visual">
+        <svg viewBox="0 0 420 300" aria-hidden="true">
+          <g stroke="#7cc4f0" stroke-width="1.6" fill="none" opacity=".8">
+            <path d="M90 220 L180 175 L280 215 L360 160"/>
+            <circle cx="90" cy="220" r="5" fill="#7cc4f0"/>
+            <circle cx="180" cy="175" r="5" fill="#7cc4f0"/>
+            <circle cx="280" cy="215" r="5" fill="#7cc4f0"/>
+            <circle cx="360" cy="160" r="5" fill="#7cc4f0"/>
+          </g>
+          <!-- laptop -->
+          <g>
+            <rect x="120" y="170" width="120" height="78" rx="6" fill="#1f6fa5"/>
+            <rect x="128" y="178" width="104" height="60" rx="3" fill="#0a2f52"/>
+            <path d="M140 218 L165 198 L185 212 L215 190" stroke="#7cd4fc" stroke-width="2.5" fill="none"/>
+            <rect x="108" y="248" width="144" height="12" rx="5" fill="#2b87da"/>
+          </g>
+          <!-- servers -->
+          <g>
+            <rect x="285" y="120" width="52" height="120" rx="6" fill="#3954b5"/>
+            <rect x="293" y="130" width="36" height="12" rx="2" fill="#7cc4f0" opacity=".7"/>
+            <rect x="293" y="150" width="36" height="12" rx="2" fill="#7cc4f0" opacity=".5"/>
+            <rect x="293" y="170" width="36" height="12" rx="2" fill="#7cc4f0" opacity=".7"/>
+            <rect x="293" y="190" width="36" height="12" rx="2" fill="#7cc4f0" opacity=".5"/>
+            <rect x="293" y="210" width="36" height="12" rx="2" fill="#7cc4f0" opacity=".7"/>
+            <rect x="350" y="150" width="44" height="90" rx="6" fill="#1f9fb0"/>
+            <rect x="357" y="158" width="30" height="10" rx="2" fill="#d7f6fa" opacity=".7"/>
+            <rect x="357" y="176" width="30" height="10" rx="2" fill="#d7f6fa" opacity=".5"/>
+            <rect x="357" y="194" width="30" height="10" rx="2" fill="#d7f6fa" opacity=".7"/>
+            <rect x="357" y="212" width="30" height="10" rx="2" fill="#d7f6fa" opacity=".5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Infraestructura ===== -->
+  <section class="infra" id="infra">
+    <div class="sec-head">
+      <div class="bar"></div>
+      <h2>Infraestructura</h2>
+    </div>
+    <div class="infra-grid">
+      <div class="infra-statement">
+        El PCYTA cuenta con las instalaciones y laboratorios necesarios para el desarrollo de las actividades de docencia e investigación inherentes.
+      </div>
+      <div class="infra-list">
+        <div class="lead">Se cuenta con los siguientes laboratorios:</div>
+        <ul>
+          <li><b>Atmósferas controladas.</b></li>
+          <li><b>Reología y Propiedades Mecánicas.</b></li>
+          <li><b>Alimentos Funcionales e Innovadores.</b></li>
+          <li><b>Evaluación sensorial de productos agroalimentarios.</b></li>
+          <li><b>Fisiología postcosecha y frigorífico experimental.</b></li>
+          <li>Adicionalmente, se cuenta con acceso al <b>Laboratorio Nacional de Investigación y Servicio Agroalimentario y Forestal (LANISAF).</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="infra-photos">
+      <div class="lab-card">
+        <div class="pic pic-1">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+            <rect x="14" y="20" width="20" height="44" rx="6"/>
+            <rect x="46" y="20" width="20" height="44" rx="6"/>
+            <path d="M24 20 V12 M56 20 V12 M24 30 H14 M56 30 H66"/>
+          </svg>
+        </div>
+        <div class="cap">Línea de proceso y atmósferas controladas</div>
+      </div>
+      <div class="lab-card">
+        <div class="pic pic-2">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M34 12 h12 l-4 22 h-4 Z"/>
+            <path d="M40 34 v10"/>
+            <circle cx="40" cy="58" r="12"/>
+            <path d="M34 52 L46 64 M46 52 L34 64"/>
+          </svg>
+        </div>
+        <div class="cap">Microscopía y caracterización de materiales</div>
+      </div>
+      <div class="lab-card">
+        <div class="pic pic-3">
+          <svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M28 14 h24 v18 H28z"/>
+            <path d="M32 32 v22 a8 8 0 0 0 16 0 V32"/>
+            <path d="M24 66 h32"/>
+            <path d="M52 20 h12 v26"/>
+          </svg>
+        </div>
+        <div class="cap">Equipos de reología y análisis físicoquímico</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section class="contacto" id="contacto">
+    <div class="contact-grid">
+      <div class="c-card c-blue">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div class="c-title">Dirección</div>
+        <p>Departamento de Ingeniería Agroindustrial.<br />Campus universitario, Carretera México-Texcoco km 38.5,<br />Chapingo, Estado de México, CP 56230.</p>
+      </div>
+      <div class="c-card c-green">
+        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18 h2"/></svg>
+        <div class="c-title">Teléfono fijo:</div>
+        <p>+52 55 0000 0000<br />+52 55 0000 0000</p>
+        <div class="c-title" style="margin-top:6px">Teléfono móvil:</div>
+        <p>+52 55 0000 0000 (WPP)</p>
+      </div>
+      <div class="c-card c-amber">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div class="c-title">Correo electrónico</div>
+        <p>correo@posgrado-tu-institucion.mx</p>
+      </div>
+    </div>
+    <div class="coordinator">
+      <div class="t1">Coordinador del Posgrado en Ciencias Agroalimentarias:</div>
+      <div class="t2">Nombre del (la) Coordinador(a)</div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-crests">
+        <svg viewBox="0 0 74 74" aria-hidden="true">
+          <circle cx="37" cy="37" r="33" fill="none" stroke="#cfd3d8" stroke-width="2"/>
+          <path d="M37 18 L41 30 L54 31 L44 39 L47 52 L37 45 L27 52 L30 39 L20 31 L33 30 Z" fill="#cfd3d8"/>
+        </svg>
+        <svg viewBox="0 0 74 74" aria-hidden="true">
+          <circle cx="37" cy="37" r="33" fill="none" stroke="#cfd3d8" stroke-width="2"/>
+          <path d="M28 54 C30 34 44 34 46 54 Z" fill="#cfd3d8"/>
+          <path d="M37 22 v30 M26 30 l11 8 M48 30 l-11 8" stroke="#cfd3d8" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div class="foot-links">
+        <a href="#">Universidad Autónoma Chapingo</a>
+        <a href="#">Departamento de Ingeniería Agroindustrial</a>
+        <a href="#">Transparencia</a>
+      </div>
+      <div></div>
+    </div>
+    <div class="foot-copy">© <span id="year"></span> Posgrado en Ciencia y Tecnología Agroalimentaria. Página de ejemplo lista para personalizar.</div>
+  </footer>
+</main>
+
+<script>
+  // Menú móvil
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('menu');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => menu.classList.remove('open'))
+  );
+  // Año actual
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
